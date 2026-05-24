@@ -8,7 +8,7 @@ class Hitler(pygame.sprite.Sprite):
     def __init__(self, groups):
         super().__init__(groups)
 
-        self.image = pygame.image.load('hitler.png').convert()
+        self.image = pygame.image.load('pictures/hitler.png').convert()
         self.image = pygame.transform.scale(self.image,(self.image.get_width()*4, self.image.get_height()*4))
         self.rect = self.image.get_frect(center = (SCREEN_WIDTH/2, SCREEN_HEIGHT/2))
         pygame.Surface.set_colorkey(self.image, (255,255,255))
@@ -65,28 +65,28 @@ class Jood(pygame.sprite.Sprite):
         self.image = surf
         self.image = pygame.transform.scale(jews,(jews.get_width() * 3,jews.get_height() * 3))
         self.rect = self.image.get_frect(center = pos)
-        
+
         self.start_time = pygame.time.get_ticks()
         self.speed = random.randint(2, 8)
 
-
     def update(self):
         self.rect.centery += self.speed
-
         if self.rect.top > SCREEN_HEIGHT:
             self.kill()
 
 # pygame setup
 SCREEN_WIDTH = 1280
 SCREEN_HEIGHT = 720
+
+
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 clock = pygame.time.Clock()
 running = True
-pygame.display.set_caption("nigger")
+pygame.display.set_caption("goy shooter")
 
 # imports
-jews = pygame.image.load('jew.png').convert_alpha()
-swastika = pygame.image.load("swastika.png")
+jews = pygame.image.load('pictures/jew.png').convert_alpha()
+swastika = pygame.image.load("pictures/swastika.png")
 
 # sprites
 all_sprites = pygame.sprite.Group()
